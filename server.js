@@ -1,7 +1,6 @@
 const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
-const path = require('path');
 
 const app = express();
 app.use(cors());
@@ -470,7 +469,7 @@ const htmlContent = `
   </div>
 
 <script>
-  const API_URL = window.location.origin; // السحر هنا: ياخذ نفس رابط الموقع تلقائياً بدون ما تكتب شيء
+  const API_URL = window.location.origin;
 
   document.addEventListener("DOMContentLoaded", () => {
     const video = document.getElementById('lrzVideo');
@@ -569,7 +568,6 @@ const htmlContent = `
 </html>
 \`;
 
-// Route to serve the HTML
 app.get('/', (req, res) => {
     res.send(htmlContent);
 });
